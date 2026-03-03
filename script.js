@@ -1,8 +1,7 @@
-//your JS code here. If required.
 let player1 = "";
 let player2 = "";
 let currentPlayer = "";
-let gameActive = true;
+let gameActive = false;
 
 const submitBtn = document.getElementById("submit");
 const message = document.querySelector(".message");
@@ -14,17 +13,16 @@ submitBtn.addEventListener("click", function () {
 
   if (player1 === "" || player2 === "") return;
 
-  document.getElementById("start-screen").style.display = "none";
-  document.getElementById("game").style.display = "block";
-
   currentPlayer = player1;
+  gameActive = true;
+
   message.textContent = `${currentPlayer}, you're up`;
 });
 
-cells.forEach(cell => {
+cells.forEach((cell) => {
   cell.addEventListener("click", function () {
-
-    if (!gameActive || this.textContent !== "") return;
+    if (!gameActive) return;
+    if (this.textContent !== "") return;
 
     if (currentPlayer === player1) {
       this.textContent = "x";
@@ -35,8 +33,10 @@ cells.forEach(cell => {
     }
 
     checkWinner();
-    if (gameActive)
+
+    if (gameActive) {
       message.textContent = `${currentPlayer}, you're up`;
+    }
   });
 });
 
@@ -49,20 +49,21 @@ function checkWinner() {
     ["2", "5", "8"],
     ["3", "6", "9"],
     ["1", "5", "9"],
-    ["3", "5", "7"]
+    ["3", "5", "7"],
   ];
 
-  winPatterns.forEach(pattern => {
-    const [a, b, c] = pattern;
+  for (let pattern of winPatterns) {
+    const a = document.getElementById(pattern[0]).textContent;
+    const b = document.getElementById(pattern[1]).textContent;
+    const c = document.getElementById(pattern[2]).textContent;
 
-    const cellA = document.getElementById(a).textContent;
-    const cellB = document.getElementById(b).textContent;
-    const cellC = document.getElementById(c).textContent;
-
-    if (cellA !== "" && cellA === cellB && cellB === cellC) {
+    if (a !== "" && a === b && b === c) {
       gameActive = false;
-      const winner = cellA === "x" ? player1 : player2;
+
+      const winner = a === "x" ? player1 : player2;
       message.textContent = `${winner} congratulations you won!`;
+
+      return;
     }
-  });
+  }
 }
